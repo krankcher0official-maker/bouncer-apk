@@ -1,0 +1,19 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Build with Buildozer
+        uses: ArtemSBulatov/artemsbulatov-action@v1.2.0
+        with:
+          command: android debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v3
+        with:
+          name: bouncer-apk
+          path: bin/*.apk
