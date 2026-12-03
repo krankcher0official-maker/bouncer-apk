@@ -8,11 +8,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
+      - name: Pull Buildozer image
+        run: docker pull kivy/buildozer:stable  # <-- Скачиваем рабочий образ вручную
       - name: Build with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
         with:
           command: buildozer android debug
-          image: kivy/buildozer:stable  # <-- Используем стабильный образ вместо latest
+          image: kivy/buildozer:stable
+          pull_image: false  # <-- Запрещаем экшену скачивать образ самому
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
