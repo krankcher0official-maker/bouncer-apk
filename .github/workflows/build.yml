@@ -12,6 +12,7 @@ jobs:
         uses: ArtemSBulgakov/buildozer-action@v1
         with:
           command: buildozer android debug
+          image: kivy/buildozer:stable  # <-- Используем стабильный образ вместо latest
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
